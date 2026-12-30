@@ -1,0 +1,66 @@
+# claim-surface validation log — 2026-12-29 (rev. 4, reverify3 follow-up D1..D5)
+
+Toolchain: rustc/cargo 1.99.1. Fixture: fixtures/Challenge.lean (sha256 7192667d...,
+37,779 lines, 1,927,468 bytes).
+
+## Commands and results
+
+cargo test                  -> 106 passed (47 lib + 9 golden + 38 regression + 12 unit)
+cargo test --release        -> 106 passed (same split)
+cargo fmt --check           -> clean (no diff)
+cargo clippy --all-targets -- -D warnings  -> clean (0 errors/warnings)
+
+Determinism (sha256 across 3 repeated runs each):
+  json          fixtures/Challenge.lean -> 7b0df09a2c186a69a1ef6bd270131950d0ddeab06f55a001a6c34b897356dfff  (unchanged)
+  jsonl decls   fixtures/Challenge.lean -> 7019f0ef01a3922fd2cea1d75ea7ecc7a96e5a5e6a3f0a3d0969b406b28c7602  (digest_alpha re-normalized)
+  jsonl edges   fixtures/Challenge.lean -> f546cf65ce528a6821f9ba3760181282037a4ddec3cd899b700fe1ab3c8c5510  (unchanged)
+
+JSON validity: summary/json + all JSONL parse with Python json.loads and crate parser.
+
+Edges: 5,230 rows, 13,522 unique edge records / 19,302 occurrences, 0 self-edges,
+0 empty-candidate ambiguous; row resolution sums equal summary resolution stats
+(exact 2,593 / suffix 200 / last_seg 1 / bare 10,717 / at_ref 11 / ambiguous 3).
+
+Broken pipe: 'jsonl ... edges | head -1' exits 0 (no panic).
+
+Key baseline numbers (summary) — unchanged from rev. 3 except digest_alpha:
+  named decls 5230 / keyword 5230 / anonymous 0
+  Prop 2309 (def 1814 / abbrev 13 / structure 464 / class 18)
+  headline 29 / clauses 156 / total AND 232 / atoms 278 union / 298 summed
+  short-name dups 654 / FQN dups 0
+  sorry 516 / in instance 3 / new_file 643 / vacuity 0
+  closure strict 3200/1674, loose 3217/1686, strict core 581/400, ambiguous 3 (3 raw)
+  resolution exact 2593 / suffix 200 / last_seg 1 / bare 10717 / at_ref 11 / external 12536
+  review units 1674 / 2309
+
+## Files changed (all under this crate)
+  src/{digest,review}.rs, README.md, RESULTS.md, FIX-NOTES.md, logs/validation.log.
+
+# claim-surface validation log — 2026-12-29 (rev. 5, CS-14 zero-hash raw strings)
+
+Toolchain: rustc/cargo 1.99.1. Fixture: fixtures/Challenge.lean (sha256 7192667d...,
+37,779 lines, 1,927,468 bytes).
+
+Defect fixed: CS-14, zero-hash raw strings (`r"..."`) mis-lexed and swallowed
+the rest of the file. Fix in `src/lexer.rs` (`raw_string_hashes`, line 182,
+now advances `self.pos` to the opening quote). `code_mask` /
+`line_comment_mask` were already correct. [proved]
+
+## Commands and results
+
+cargo fmt                                       -> applied
+cargo fmt --check                               -> clean
+cargo clippy --all-targets -- -D warnings       -> clean (0 errors/warnings)
+cargo test                                      -> 114 passed (54 lib + 9 golden + 39 regression + 12 unit)
+cargo test --release                            -> 114 passed (same split)
+cargo package --allow-dirty                     -> packaged 28 files, 2.1MiB
+extracted .crate, cargo test --offline          -> 114 passed (same split)
+cargo publish --dry-run --allow-dirty           -> packaged + verified; "aborting upload due to dry run"
+
+Challenge.lean baseline: fixture contains no raw-string opener (only
+`local notation "Qbar"`, a regular string), so all 9 golden tests pass with
+unchanged numbers/digests. [measured]
+
+## Files changed (rev. 5, all under this crate)
+  src/lexer.rs, tests/regression.rs, Cargo.toml, Cargo.lock, CHANGELOG.md,
+  FIX-NOTES.md, README.md, RESULTS.md, logs/validation.log.

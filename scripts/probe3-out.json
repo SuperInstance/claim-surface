@@ -1,0 +1,79 @@
+{
+ "keyword_counts": {
+  "def": 3352,
+  "abbrev": 377,
+  "structure": 686,
+  "inductive": 6,
+  "class": 44,
+  "theorem": 329,
+  "lemma": 9,
+  "instance": 292,
+  "opaque": 0,
+  "axiom": 0
+ },
+ "keyword_total": 5095,
+ "n_records": 5076,
+ "n_anonymous_instances": 19,
+ "n_short_dup": 647,
+ "n_fq_dup": 0,
+ "grandriemann_lines": [
+  22006,
+  23636,
+  32217,
+  32941,
+  32998
+ ],
+ "words_lines": [
+  22785,
+  32011,
+  35192
+ ],
+ "ramanujan_lines": [
+  19852,
+  23632
+ ],
+ "prop_valued_by_kind": {
+  "def": 1811,
+  "structure": 464,
+  "class": 18,
+  "abbrev": 13
+ },
+ "prop_total": 2306,
+ "single_line_def_prop": 1755,
+ "n_results_theorems": 29,
+ "sum_top_and": 127,
+ "sum_all_and": 232,
+ "sum_clauses": 156,
+ "clause_min": 1,
+ "clause_max": 20,
+ "union_atoms": 272,
+ "summed_atoms": 292,
+ "type_of_aliases": [
+  "genericTempered",
+  "genericTempered",
+  "genericTempered",
+  "genericTempered",
+  "genericTempered",
+  "genericTempered",
+  "genericTempered"
+ ],
+ "sorry": 516,
+ "sorry_trailing": 513,
+ "sorry_nontrailing": [
+  [
+   1737,
+   "instance infPl : Infinite (Pl F) := have := \u2039NumberField F\u203a; sorry"
+  ],
+  [
+   15194,
+   "instance instPrimeNumbers : PrimeNumbers := have := \u2039ChargedBitModelsWithSwapsEx"
+  ],
+  [
+   16494,
+   "instance inst : Fibres c := have := \u2039RegularDivisors L\u203a; have := \u2039PurePlaces c\u203a;"
+  ]
+ ],
+ "new_file": 644,
+ "vacuity_prop_true": 0,
+ "vacuity_true_and": 0
+}
