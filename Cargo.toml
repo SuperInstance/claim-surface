@@ -21,9 +21,8 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Zero-dependency extractor for a Lean challenge file's claim surface: theorems, clauses, Prop-valued declarations, collisions, closure, digests, diff, JSONL. Evidence + review units, never a fidelity verdict."
-documentation = "https://docs.rs/claim-surface"
-repository = "https://github.com/SuperInstance/claim-surface"
 homepage = "https://crates.io/crates/claim-surface"
+documentation = "https://docs.rs/claim-surface"
 readme = "README.md"
 keywords = [
     "lean",
@@ -37,6 +36,7 @@ categories = [
     "science",
 ]
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/claim-surface"
 
 [lib]
 name = "claim_surface"
