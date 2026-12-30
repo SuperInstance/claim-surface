@@ -28,20 +28,47 @@ gln-specific**: it is a lexical extractor for any Lean 4 source file.
 
 ## Dependencies
 
-Zero external dependencies. There is no regex crate, no serde, no tree-sitter,
+0 runtime dependencies (one dev-dependency: `lexer-conformance-corpus`, test-only).
+There is no regex crate, no serde, no tree-sitter,
 no hashbrown. The lexer, text scanners, JSON serializer/parser, and hash are all
 hand-written in this crate. '#![forbid(unsafe_code)]'. std is used (rather than
 no_std+alloc) because the CLI and file/JSON output need std::env, std::io and
 std::fmt; the core extraction itself is alloc-only and could be made no_std in
 a later pass.
 
+The single dev-dependency is the published golden-token corpus
+(`lexer-conformance-corpus`), used only by `tests/corpus_tests.rs`. It is not
+linked into the library or the CLI: `[dependencies]` is empty, so the shipped
+artifact still has zero runtime dependencies.
+
+## Lexer conformance corpus
+
+`tests/corpus_tests.rs` drives this crate's **real** lexer
+(`claim_surface::lexer::Lexer`) over the ten curated Lean 4 snippets of the
+published [`lexer-conformance-corpus`](https://crates.io/crates/lexer-conformance-corpus)
+crate and compares the result against that crate's hand-audited expected token
+streams, using its token-diff conformance harness.
+
+The corpus harness normalizes only the **golden** side, via explicit named
+rules (`collapse_keywords`, `split_hash_commands`, `ungroup_attrs`,
+`split_symbols`, `drop_comments`). The golden streams themselves are not
+weakened to accommodate any lexer. claim-surface swallows comments entirely
+(they are never tokens), so it runs under the `primitive_no_comments` profile.
+
+Result: **10 of 10 snippets match.** claim-surface's number scanner accepts
+`.` inside a numeric literal, so fractional numerals such as `3.5` lex as a
+single token; no deviation has to be pinned for this crate.
+
 ## Build
 
     cargo build --release
-    cargo test            # 119 tests (debug)
+    cargo test            # 122 tests (debug)
     cargo test --release  # same, release
 
 Requires Rust 1.70+ (developed on rustc 1.99.1).
+
+The corpus test needs network access on its first run, to fetch the
+`lexer-conformance-corpus` dev-dependency from crates.io.
 
 ## CLI
 

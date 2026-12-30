@@ -5,6 +5,28 @@ All notable changes to `claim-surface` are recorded here. Format loosely follows
 release candidate and has not been published. Claims are labelled `[proved]`,
 `[measured]`, `[design]`, `[inferred]`, `[unverified]`.
 
+## [0.1.6] - 2026-12-30
+
+### Added
+- `tests/corpus_tests.rs`: lexer conformance against the published
+  `lexer-conformance-corpus` crate (<https://crates.io/crates/lexer-conformance-corpus>,
+  version 0.1.0). It drives this crate's real lexer
+  (`claim_surface::lexer::Lexer`) — not a transcription — over the corpus's ten
+  curated Lean 4 snippets and compares against the hand-audited expected token
+  streams with the corpus's token-diff harness. [proved; `tests/corpus_tests.rs`]
+- Dev-dependency `lexer-conformance-corpus = "0.1.0"`. It is used only by the
+  test target: `[dependencies]` remains empty, so the library and CLI still ship
+  with zero runtime dependencies. [proved; `tests/corpus_tests.rs`]
+
+### Result
+- The shipped lexer matches **10 of the 10** corpus snippets. claim-surface
+  swallows comments entirely, so it runs under the corpus harness's
+  `primitive_no_comments` profile (the harness normalizes only the golden
+  side, via explicit named rules — the golden streams are not weakened).
+  claim-surface's number scanner accepts `.` inside a numeric literal, so
+  fractional numerals such as `3.5` lex as one token and **no deviation has to
+  be pinned** for this crate. [proved; `tests/corpus_tests.rs`]
+
 ## [0.1.4] - 2026-12-30
 
 ### Changed
