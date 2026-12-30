@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.70"
 name = "claim-surface"
-version = "0.1.4"
+version = "0.1.5"
 build = false
 autolib = false
 autobins = false
@@ -21,22 +21,22 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Zero-dependency extractor for a Lean challenge file's claim surface: theorems, clauses, Prop-valued declarations, collisions, closure, digests, diff, JSONL. Evidence + review units, never a fidelity verdict."
-homepage = "https://crates.io/crates/claim-surface"
 documentation = "https://docs.rs/claim-surface"
+repository = "https://github.com/SuperInstance/claim-surface"
+homepage = "https://crates.io/crates/claim-surface"
 readme = "README.md"
 keywords = [
+    "lean4",
     "lean",
-    "formal-proof",
-    "claim",
-    "audit",
-    "fidelity",
+    "theorem",
+    "formal-verification",
+    "verifier",
 ]
 categories = [
     "development-tools",
-    "science",
+    "science::robotics",
 ]
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/SuperInstance/claim-surface"
 
 [lib]
 name = "claim_surface"
